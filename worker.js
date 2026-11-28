@@ -1,7 +1,7 @@
 const WIFI_CONFIG = {
   brandName: "TAWHID (HOTSPOT)",
   ssid: "TAWHID_HOTSPOT_5G",
-  password: "CHANGE_THIS_WIFI_PASSWORD_123",
+  password: "TAWHID_SARKAR",
   packageName: "১ মাস পাস",
   price: 300,
   days: 30,
