@@ -4,75 +4,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TAWHID (HOTSPOT) | Wi-Fi Portal</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Google Fonts: Hind Siliguri & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-  
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              cyan: '#00f2fe',
-              violet: '#7928ca',
-              pink: '#ff0080',
-              bkash: '#e2136e',
-              nagad: '#f7941d',
-            }
-          },
-          fontFamily: {
-            sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
-          },
-          animation: {
-            'gradient-x': 'gradient-x 8s ease infinite',
-            'float': 'float 6s ease-in-out infinite',
-            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'spin-slow': 'spin 12s linear infinite',
-            'glow': 'glow 2s ease-in-out infinite alternate',
-          },
-          keyframes: {
-            'gradient-x': {
-              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
-              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                cyan: '#00f2fe',
+                violet: '#7928ca',
+                pink: '#ff0080',
+                bkash: '#e2136e',
+                nagad: '#f7941d',
+              }
             },
-            'float': {
-              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '50%': { transform: 'translateY(-15px) rotate(3deg)' },
+            fontFamily: {
+              sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
             },
-            'glow': {
-              '0%': { filter: 'drop-shadow(0 0 10px rgba(0,242,254,0.4))' },
-              '100%': { filter: 'drop-shadow(0 0 25px rgba(255,0,128,0.8))' }
+            animation: {
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-slow': 'spin 12s linear infinite',
+              'glow': 'glow 2s ease-in-out infinite alternate',
+            },
+            keyframes: {
+              'glow': {
+                '0%': { filter: 'drop-shadow(0 0 10px rgba(0,242,254,0.4))' },
+                '100%': { filter: 'drop-shadow(0 0 25px rgba(255,0,128,0.8))' }
+              }
             }
           }
         }
-      }
+      };
     }
   </script>
 
   <style>
+    html, body {
+      background-color: #020617 !important;
+      color: #f1f5f9 !important;
+      font-family: 'Hind Siliguri', 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
     .glass-card {
-      background: rgba(18, 24, 38, 0.65);
+      background: rgba(18, 24, 38, 0.72);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     }
-    
+
     .glass-modal {
-      background: rgba(11, 15, 25, 0.85);
+      background: rgba(11, 15, 25, 0.92);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -81,10 +79,7 @@
     .neon-border-cyan {
       box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
     }
-    .neon-border-pink {
-      box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
-    }
-    
+
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -121,7 +116,6 @@
 
   <!-- HEADER -->
   <header class="w-full max-w-5xl mx-auto p-4 sm:p-6 flex justify-between items-center relative z-10">
-    <!-- Brand Logo -->
     <div class="flex items-center gap-3">
       <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px] animate-glow">
         <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
@@ -136,7 +130,6 @@
       </div>
     </div>
 
-    <!-- Network Status Pill -->
     <div id="networkStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium animate-pulse">
       <span class="w-2 h-2 rounded-full bg-red-500"></span>
       <span id="statusText">ইন্টারনেট লকড</span>
@@ -146,10 +139,10 @@
   <!-- MAIN CONTAINER -->
   <main class="w-full max-w-5xl mx-auto px-4 py-4 sm:py-8 relative z-10 flex-grow">
 
-    <!-- HERO / PROMO BANNER -->
+    <!-- HERO BANNER -->
     <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 mb-8 glass-card border border-white/10 group hover:border-brand-cyan/40 transition-all duration-500">
       <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-gradient-to-br from-brand-cyan/20 to-transparent rounded-full blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
-      
+
       <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-semibold mb-3">
@@ -208,10 +201,10 @@
           </div>
 
           <div class="flex flex-col gap-2">
-            <button onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 hover:from-brand-pink/90 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-brand-pink/25 transition duration-300 transform active:scale-95 flex items-center justify-center gap-2">
+            <button type="button" onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 hover:from-brand-pink/90 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-brand-pink/25 transition duration-300 transform active:scale-95 flex items-center justify-center gap-2">
               <i class="fa-solid fa-plus-circle"></i> মেয়াদ / সময় বাড়ান
             </button>
-            <button onclick="disconnectWifi()" class="w-full py-2 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-400 hover:text-red-400 text-xs font-semibold transition border border-white/5">
+            <button type="button" onclick="disconnectWifi()" class="w-full py-2 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-400 hover:text-red-400 text-xs font-semibold transition border border-white/5">
               ডিসকানেক্ট করুন
             </button>
           </div>
@@ -256,7 +249,7 @@
               <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> রেজিস্ট্রেশন ছাড়াই কানেক্ট</li>
             </ul>
           </div>
-          <button onclick="activateFreeTrial()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-95 flex items-center justify-center gap-2">
+          <button type="button" onclick="activateFreeTrial()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-95 flex items-center justify-center gap-2">
             এক ক্লিকে ট্রায়াল শুরু <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
@@ -282,7 +275,7 @@
               <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-cyan"></i> ইউটিউব / ফেসবুক বাফারলেস</li>
             </ul>
           </div>
-          <button onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 hover:from-brand-cyan/90 hover:to-blue-700 text-slate-950 font-extrabold text-sm shadow-lg shadow-brand-cyan/30 transition active:scale-95 flex items-center justify-center gap-2">
+          <button type="button" onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 hover:from-brand-cyan/90 hover:to-blue-700 text-slate-950 font-extrabold text-sm shadow-lg shadow-brand-cyan/30 transition active:scale-95 flex items-center justify-center gap-2">
             ৳১০ দিয়ে কিনুন <i class="fa-solid fa-bolt text-xs"></i>
           </button>
         </div>
@@ -308,7 +301,7 @@
               <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-pink"></i> গেমিং ও হেভি ডাউনলোডিং</li>
             </ul>
           </div>
-          <button onclick="openPaymentModal('১ দিন পাস', 30, 86400)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 hover:from-brand-pink/90 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg shadow-brand-pink/20 transition active:scale-95 flex items-center justify-center gap-2">
+          <button type="button" onclick="openPaymentModal('১ দিন পাস', 30, 86400)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 hover:from-brand-pink/90 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg shadow-brand-pink/20 transition active:scale-95 flex items-center justify-center gap-2">
             ৳৩০ দিয়ে কিনুন <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
@@ -331,7 +324,7 @@
               <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> ২৪/৭ ডেডিকেটেড সাপোর্ট</li>
             </ul>
           </div>
-          <button onclick="openPaymentModal('VIP ৭ দিন পাস', 150, 604800)" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-extrabold text-sm border border-amber-400/30 transition active:scale-95 flex items-center justify-center gap-2">
+          <button type="button" onclick="openPaymentModal('VIP ৭ দিন পাস', 150, 604800)" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-extrabold text-sm border border-amber-400/30 transition active:scale-95 flex items-center justify-center gap-2">
             ৳১৫০ দিয়ে কিনুন <i class="fa-solid fa-crown text-xs"></i>
           </button>
         </div>
@@ -378,7 +371,7 @@
   <footer class="w-full max-w-5xl mx-auto p-6 text-center text-xs text-slate-500 relative z-10 border-t border-white/5">
     <p class="mb-2">🇧🇩 TAWHID (HOTSPOT) — দ্রুত ও নিরাপদ ওয়াইফাই সেবা।</p>
     <div class="flex justify-center items-center gap-4 text-slate-400 text-sm my-3">
-      <a href="https://web.facebook.com/reel/2195852891284350" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://web.facebook.com/reel/2195852891284350" target="_blank" rel="noopener" class="hover:text-brand-cyan transition"><i class="fa-brands fa-facebook"></i></a>
       <a href="#" class="hover:text-brand-pink transition"><i class="fa-brands fa-youtube"></i></a>
       <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-whatsapp"></i></a>
     </div>
@@ -387,9 +380,9 @@
 
   <!-- ================= PAYMENT MODAL ================= -->
   <div id="paymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-opacity duration-300">
-    <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative border border-white/20 shadow-2xl animate-float">
-      
-      <button onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+    <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative border border-white/20 shadow-2xl">
+
+      <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -457,7 +450,7 @@
 
   <!-- ================= FLOATING AI CHAT ASSISTANT ================= -->
   <div class="fixed bottom-5 right-5 z-40">
-    <button onclick="toggleAiChat()" class="relative group w-14 h-14 rounded-full bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px] shadow-2xl shadow-brand-cyan/40 transition transform hover:scale-110 active:scale-95">
+    <button type="button" onclick="toggleAiChat()" class="relative group w-14 h-14 rounded-full bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px] shadow-2xl shadow-brand-cyan/40 transition transform hover:scale-110 active:scale-95">
       <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-white">
         <i class="fa-solid fa-wand-magic-sparkles text-xl text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-pink animate-spin-slow"></i>
       </div>
@@ -466,7 +459,7 @@
   </div>
 
   <div id="aiChatModal" class="fixed bottom-24 right-5 z-40 w-[92vw] sm:w-[380px] h-[500px] glass-modal rounded-3xl border border-white/15 shadow-2xl flex flex-col hidden overflow-hidden transition-all duration-300">
-    
+
     <div class="p-4 bg-slate-900/90 border-b border-white/10 flex justify-between items-center">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-pink p-[1px]">
@@ -476,12 +469,12 @@
         </div>
         <div>
           <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
-            TAWHID AI হেল্পার <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-cyan/20 text-brand-cyan">AI</span>
+            TAWHID AI হেল্পার <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-cyan/20 text-brand-cyan">AI</span>
           </h4>
           <p class="text-[10px] text-slate-400">TAWHID (HOTSPOT) স্মার্ট অ্যাসিস্ট্যান্ট</p>
         </div>
       </div>
-      <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-sm p-1">
+      <button type="button" onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-sm p-1">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
@@ -523,57 +516,60 @@
 
   <!-- ================= JAVASCRIPT CORE LOGIC ================= -->
   <script>
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
+    (function initParticles() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.radius = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.color = Math.random() > 0.5 ? 'rgba(0, 242, 254, ' : 'rgba(255, 0, 128, ';
-        this.alpha = Math.random() * 0.5 + 0.1;
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
       }
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
 
-        if (this.x < 0) this.x = canvas.width;
-        if (this.x > canvas.width) this.x = 0;
-        if (this.y < 0) this.y = canvas.height;
-        if (this.y > canvas.height) this.y = 0;
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.radius = Math.random() * 2 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 0.5;
+          this.speedY = (Math.random() - 0.5) * 0.5;
+          this.color = Math.random() > 0.5 ? 'rgba(0, 242, 254, ' : 'rgba(255, 0, 128, ';
+          this.alpha = Math.random() * 0.5 + 0.1;
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x < 0) this.x = canvas.width;
+          if (this.x > canvas.width) this.x = 0;
+          if (this.y < 0) this.y = canvas.height;
+          if (this.y > canvas.height) this.y = 0;
+        }
+        draw() {
+          ctx.fillStyle = this.color + this.alpha + ')';
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
-      draw() {
-        ctx.fillStyle = this.color + this.alpha + ')';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fill();
+
+      for (let i = 0; i < 45; i++) {
+        particles.push(new Particle());
       }
-    }
 
-    for (let i = 0; i < 45; i++) {
-      particles.push(new Particle());
-    }
-
-    function animateCanvas() {
-      requestAnimationFrame(animateCanvas);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-    }
-    animateCanvas();
+      function animateCanvas() {
+        requestAnimationFrame(animateCanvas);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+      }
+      animateCanvas();
+    })();
 
     let currentPkg = { name: '১ ঘণ্টা পাস', price: 10, seconds: 3600 };
     let selectedMethod = 'bkash';
@@ -618,14 +614,19 @@
 
     function copyNumber() {
       const num = document.getElementById('merchantNumber').innerText;
-      navigator.clipboard?.writeText(num);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).catch(() => {});
+      }
       showToast('নম্বর কপি হয়েছে: ' + num);
     }
 
     function startSessionUntil(endTimestamp, labelText = 'হাই-স্পিড লাইন সচল') {
       clearInterval(timerInterval);
-      localStorage.setItem('tawhid_hotspot_end', String(endTimestamp));
-      localStorage.setItem('tawhid_hotspot_label', labelText);
+      try {
+        localStorage.setItem('tawhid_hotspot_end', String(endTimestamp));
+        localStorage.setItem('tawhid_hotspot_label', labelText);
+      } catch (_) {}
+
       document.getElementById('activeDashboard').classList.remove('hidden');
       document.getElementById('activeSessionInfo').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ${labelText}`;
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium';
@@ -649,11 +650,14 @@
     }
 
     function activateFreeTrial() {
-      if (localStorage.getItem('tawhid_trial_used') === '1') {
-        showToast('এই ডিভাইসে ফ্রি ট্রায়াল ইতিমধ্যে ব্যবহৃত হয়েছে। প্যাকেজ নির্বাচন করুন।');
-        return;
-      }
-      localStorage.setItem('tawhid_trial_used', '1');
+      try {
+        if (localStorage.getItem('tawhid_trial_used') === '1') {
+          showToast('এই ডিভাইসে ফ্রি ট্রায়াল ইতিমধ্যে ব্যবহৃত হয়েছে। প্যাকেজ নির্বাচন করুন।');
+          return;
+        }
+        localStorage.setItem('tawhid_trial_used', '1');
+      } catch (_) {}
+
       startSessionUntil(Date.now() + 1800 * 1000, '৩০ মিনিট ফ্রি ট্রায়াল সচল');
       showToast('৩০ মিনিট ফ্রি ট্রায়াল চালু হয়েছে!');
     }
@@ -680,8 +684,10 @@
 
     function disconnectWifi() {
       clearInterval(timerInterval);
-      localStorage.removeItem('tawhid_hotspot_end');
-      localStorage.removeItem('tawhid_hotspot_label');
+      try {
+        localStorage.removeItem('tawhid_hotspot_end');
+        localStorage.removeItem('tawhid_hotspot_label');
+      } catch (_) {}
       document.getElementById('activeDashboard').classList.add('hidden');
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium animate-pulse';
       document.getElementById('statusText').innerText = 'ইন্টারনেট লকড';
@@ -734,14 +740,16 @@
     }
 
     (function restoreSession() {
-      const savedEnd = Number(localStorage.getItem('tawhid_hotspot_end') || 0);
-      const savedLabel = localStorage.getItem('tawhid_hotspot_label') || 'হাই-স্পিড লাইন সচল';
-      if (savedEnd > Date.now()) {
-        startSessionUntil(savedEnd, savedLabel);
-      } else if (savedEnd > 0) {
-        localStorage.removeItem('tawhid_hotspot_end');
-        localStorage.removeItem('tawhid_hotspot_label');
-      }
+      try {
+        const savedEnd = Number(localStorage.getItem('tawhid_hotspot_end') || 0);
+        const savedLabel = localStorage.getItem('tawhid_hotspot_label') || 'হাই-স্পিড লাইন সচল';
+        if (savedEnd > Date.now()) {
+          startSessionUntil(savedEnd, savedLabel);
+        } else if (savedEnd > 0) {
+          localStorage.removeItem('tawhid_hotspot_end');
+          localStorage.removeItem('tawhid_hotspot_label');
+        }
+      } catch (_) {}
     })();
   </script>
 </body>
