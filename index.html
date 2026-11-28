@@ -4,17 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TAWHID (HOTSPOT) | Wi-Fi Portal</title>
-
+  
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
+  
   <!-- Google Fonts: Hind Siliguri & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-
+  
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
@@ -34,13 +37,24 @@
             sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
           },
           animation: {
+            'gradient-x': 'gradient-x 8s ease infinite',
+            'float': 'float 6s ease-in-out infinite',
             'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 12s linear infinite',
             'glow': 'glow 2s ease-in-out infinite alternate',
           },
           keyframes: {
+            'gradient-x': {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            },
+            'float': {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-15px) rotate(3deg)' },
+            },
             'glow': {
-              '0%': { filter: 'drop-shadow(0 0 8px rgba(0,242,254,0.35))' },
-              '100%': { filter: 'drop-shadow(0 0 20px rgba(255,0,128,0.65))' }
+              '0%': { filter: 'drop-shadow(0 0 10px rgba(0,242,254,0.4))' },
+              '100%': { filter: 'drop-shadow(0 0 25px rgba(255,0,128,0.8))' }
             }
           }
         }
@@ -50,22 +64,39 @@
 
   <style>
     .glass-card {
-      background: rgba(18, 24, 38, 0.68);
+      background: rgba(18, 24, 38, 0.65);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     }
-
+    
     .glass-modal {
-      background: rgba(11, 15, 25, 0.92);
+      background: rgba(11, 15, 25, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .neon-border-cyan {
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+    .neon-border-pink {
+      box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+    }
+    
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 242, 254, 0.5);
     }
 
     #bg-canvas {
@@ -85,11 +116,12 @@
   <canvas id="bg-canvas"></canvas>
 
   <!-- Glowing Mesh Orbs -->
-  <div class="fixed top-[-10%] left-[-10%] w-[450px] h-[450px] bg-gradient-to-r from-brand-violet/25 to-brand-cyan/25 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
-  <div class="fixed bottom-[-10%] right-[-10%] w-[450px] h-[450px] bg-gradient-to-r from-brand-pink/25 to-purple-800/25 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-r from-brand-violet/30 to-brand-cyan/30 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-gradient-to-r from-brand-pink/30 to-purple-800/30 rounded-full blur-[120px] pointer-events-none animate-pulse-slow" style="animation-delay: 1.5s;"></div>
 
   <!-- HEADER -->
   <header class="w-full max-w-5xl mx-auto p-4 sm:p-6 flex justify-between items-center relative z-10">
+    <!-- Brand Logo -->
     <div class="flex items-center gap-3">
       <div class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px] animate-glow">
         <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
@@ -98,13 +130,14 @@
       </div>
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-cyan bg-clip-text text-transparent">
-          TAWHID (HOTSPOT) <span class="text-xs text-brand-pink font-semibold uppercase px-2 py-0.5 rounded-full bg-brand-pink/10 border border-brand-pink/30">LIVE</span>
+          TAWHID (HOTSPOT) <span class="text-xs text-brand-pink font-semibold uppercase px-2 py-0.5 rounded-full bg-brand-pink/10 border border-brand-pink/30">PRO</span>
         </h1>
-        <p class="text-xs text-slate-400">হাই-স্পিড শেয়ার্ড ওয়াইফাই পোর্টাল</p>
+        <p class="text-xs text-slate-400">হাই-স্পিড শেয়ার্ড ওয়াইফাই নেটওয়ার্ক</p>
       </div>
     </div>
 
-    <div id="networkStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium">
+    <!-- Network Status Pill -->
+    <div id="networkStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium animate-pulse">
       <span class="w-2 h-2 rounded-full bg-red-500"></span>
       <span id="statusText">ইন্টারনেট লকড</span>
     </div>
@@ -113,64 +146,72 @@
   <!-- MAIN CONTAINER -->
   <main class="w-full max-w-5xl mx-auto px-4 py-4 sm:py-8 relative z-10 flex-grow">
 
-    <!-- HERO BANNER -->
-    <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 mb-8 glass-card border border-white/10">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <!-- HERO / PROMO BANNER -->
+    <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 mb-8 glass-card border border-white/10 group hover:border-brand-cyan/40 transition-all duration-500">
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-gradient-to-br from-brand-cyan/20 to-transparent rounded-full blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
+      
+      <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-semibold mb-3">
-            <i class="fa-solid fa-bolt text-yellow-400"></i> দ্রুত ও সহজ কানেকশন
+            <i class="fa-solid fa-bolt text-yellow-400"></i> ১ সেকেন্ডে অতি দ্রুত কানেক্ট
           </div>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight mb-2">
-            বাইরে গেলে <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-purple-300 to-brand-pink">নেট শেষ?</span>
+            বাসা থেকে বের হলেই <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-purple-300 to-brand-pink">এমবি শেষ?</span>
           </h2>
           <p class="text-slate-300 text-sm sm:text-base max-w-xl">
-            সহজ প্যাকেজ বেছে নিন, বিকাশ বা নগদে পেমেন্ট করে ট্রানজেকশন আইডি (TrxID) সাবমিট করুন এবং দ্রুত ওয়াইফাই ব্যবহার করুন।
+            পাসওয়ার্ডের ঝামেলা নেই! আপনার নিজের নম্বর দিন, দ্রুততম বিকাশ/নগদ পেমেন্টে পান হাই-স্পিড আনলিমিটেড ওয়াইফাই।
           </p>
         </div>
 
-        <div class="flex items-center gap-3 bg-slate-900/60 p-3 rounded-2xl border border-white/5">
+        <div class="flex items-center gap-3 bg-slate-900/60 p-3 rounded-2xl border border-white/5 backdrop-blur-md">
           <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
           <div class="text-xs">
-            <p class="font-bold text-slate-200">নিরাপদ সেশন</p>
-            <p class="text-slate-400">নির্দিষ্ট সময় ও স্পিড নিয়ন্ত্রিত</p>
+            <p class="font-bold text-slate-200">১০০% নিরাপদ ট্রাফিক</p>
+            <p class="text-slate-400">আইসোলেটেড ক্লায়েন্ট নেটওয়ার্ক</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ACTIVE TIMER DASHBOARD -->
-    <div id="activeDashboard" class="hidden mb-10">
-      <div class="glass-card rounded-3xl p-6 border-2 border-brand-cyan/50 neon-border-cyan">
+    <!-- ACTIVE TIMER & DASHBOARD -->
+    <div id="activeDashboard" class="hidden mb-10 transition-all duration-500">
+      <div class="glass-card rounded-3xl p-6 border-2 border-brand-cyan/50 neon-border-cyan relative overflow-hidden">
+        <div class="absolute top-0 right-0 px-4 py-1 bg-gradient-to-l from-brand-cyan to-brand-violet text-slate-950 text-xs font-extrabold uppercase rounded-bl-2xl">
+          প্যাক একটিভ আছে
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-          <div>
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">অবশিষ্ট সময়</p>
-            <div id="countdownTimer" class="text-4xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-white">
-              00:30:00
+          <div class="text-center md:text-left">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">অবশিষ্ট সময় (Remaining Time)</p>
+            <div id="countdownTimer" class="text-4xl sm:text-5xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-white">
+              00:29:59
             </div>
-            <p id="activePlanLabel" class="text-xs text-emerald-400 mt-1">প্যাক সচল আছে</p>
+            <p class="text-xs text-emerald-400 mt-2 flex items-center justify-center md:justify-start gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> হাই-স্পিড লাইন সচল
+            </p>
           </div>
 
           <div class="flex justify-around items-center bg-slate-900/50 p-4 rounded-2xl border border-white/5">
             <div class="text-center">
-              <span class="text-slate-400 text-xs block mb-1">ডাউনলোড</span>
-              <span id="downloadSpeed" class="text-xl font-bold text-white font-mono">12.0</span>
+              <span class="text-slate-400 text-xs block mb-1"><i class="fa-solid fa-arrow-down text-brand-cyan"></i> ডাউনলোড</span>
+              <span id="downloadSpeed" class="text-xl font-bold text-white font-mono">12.4</span>
               <span class="text-xs text-slate-400"> Mbps</span>
             </div>
             <div class="h-8 w-[1px] bg-slate-700"></div>
             <div class="text-center">
-              <span class="text-slate-400 text-xs block mb-1">আপলোড</span>
-              <span id="uploadSpeed" class="text-xl font-bold text-white font-mono">5.5</span>
+              <span class="text-slate-400 text-xs block mb-1"><i class="fa-solid fa-arrow-up text-brand-pink"></i> আপলোড</span>
+              <span id="uploadSpeed" class="text-xl font-bold text-white font-mono">6.2</span>
               <span class="text-xs text-slate-400"> Mbps</span>
             </div>
           </div>
 
           <div class="flex flex-col gap-2">
-            <button onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 text-white font-bold text-sm transition">
-              মেয়াদ বাড়ান
+            <button onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 hover:from-brand-pink/90 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-brand-pink/25 transition duration-300 transform active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plus-circle"></i> মেয়াদ / সময় বাড়ান
             </button>
-            <button onclick="disconnectWifi()" class="w-full py-2 px-4 rounded-xl bg-slate-800/80 text-slate-400 hover:text-red-400 text-xs font-semibold transition">
+            <button onclick="disconnectWifi()" class="w-full py-2 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-400 hover:text-red-400 text-xs font-semibold transition border border-white/5">
               ডিসকানেক্ট করুন
             </button>
           </div>
@@ -178,106 +219,177 @@
       </div>
     </div>
 
-    <!-- PACKAGES -->
+    <!-- PACKAGE SELECTOR SECTION -->
     <section class="mb-12">
       <div class="flex justify-between items-end mb-6">
         <div>
           <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-wifi text-brand-cyan"></i> প্যাকেজ সমূহ
+            <i class="fa-solid fa-wifi text-brand-cyan"></i> আপনার প্যাকেজটি বেছে নিন
           </h3>
-          <p class="text-xs sm:text-sm text-slate-400">আপনার প্রয়োজন অনুযায়ী প্যাকেজ নির্বাচন করুন</p>
+          <p class="text-xs sm:text-sm text-slate-400">স্পিড লিমিট ছাড়া সেরা অফার</p>
         </div>
+        <span class="text-xs text-brand-cyan bg-brand-cyan/10 px-3 py-1 rounded-full border border-brand-cyan/20">
+          <i class="fa-solid fa-fire text-orange-400"></i> কোনো হিডেন চার্জ নেই
+        </span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Free Trial -->
-        <div class="glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
+
+        <!-- Card 1: Free Trial -->
+        <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-emerald-400/50 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between relative group">
+          <div class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[10px] uppercase shadow-md">
+            ফ্রি ট্রায়াল
+          </div>
           <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-gift"></i>
+            </div>
             <h4 class="text-lg font-bold text-white">৩০ মিনিট ফ্রি</h4>
-            <p class="text-xs text-slate-400 mt-1">২০০ এমবি টেস্ট ট্রায়াল</p>
+            <p class="text-xs text-slate-400 mt-1">২০০ এমবি হাই-স্পিড টেস্ট ট্রায়াল</p>
             <div class="my-4">
               <span class="text-3xl font-black text-white">৳০</span>
-              <span class="text-xs text-slate-400">/ ৩০ মিনিট</span>
+              <span class="text-xs text-slate-400">/ ১ বার</span>
             </div>
             <ul class="text-xs text-slate-300 space-y-2 mb-6">
-              <li><i class="fa-solid fa-check text-emerald-400 mr-1"></i> ৩০ মিনিট ট্রায়াল অ্যাক্সেস</li>
-              <li><i class="fa-solid fa-check text-emerald-400 mr-1"></i> দ্রুত ব্রাউজিং</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> ৩০ মিনিট মেয়াদের অ্যাক্সেস</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> ট্রায়াল স্পিড সর্বোচ্চ ২০Mbps</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> রেজিস্ট্রেশন ছাড়াই কানেক্ট</li>
             </ul>
           </div>
-          <button onclick="startFreeTrial()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
-            ট্রায়াল শুরু করুন
+          <button onclick="activateFreeTrial()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-95 flex items-center justify-center gap-2">
+            এক ক্লিকে ট্রায়াল শুরু <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- 1 Hour -->
-        <div class="glass-card rounded-2xl p-5 border-2 border-brand-cyan/60 neon-border-cyan flex flex-col justify-between">
+        <!-- Card 2: 1 Hour Pass -->
+        <div class="glass-card rounded-2xl p-5 border-2 border-brand-cyan/60 neon-border-cyan transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between relative group bg-gradient-to-b from-brand-cyan/5 to-transparent">
+          <div class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-gradient-to-r from-brand-cyan to-blue-600 text-slate-950 font-extrabold text-[10px] uppercase shadow-lg">
+            পাইলট স্পেশাল
+          </div>
           <div>
+            <div class="w-10 h-10 rounded-xl bg-brand-cyan/20 text-brand-cyan flex items-center justify-center font-bold text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
             <h4 class="text-lg font-bold text-white">১ ঘণ্টা পাস</h4>
-            <p class="text-xs text-slate-400 mt-1">স্বল্প সময়ের কাজের জন্য</p>
+            <p class="text-xs text-slate-400 mt-1">জরুরি কাজ বা ব্রাউজিংয়ের জন্য</p>
             <div class="my-4">
-              <span class="text-3xl font-black text-brand-cyan">৳১০</span>
+              <span class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-white">৳১০</span>
               <span class="text-xs text-slate-400">/ ১ ঘণ্টা</span>
             </div>
             <ul class="text-xs text-slate-300 space-y-2 mb-6">
-              <li><i class="fa-solid fa-check text-brand-cyan mr-1"></i> ১ ঘণ্টা সেশন</li>
-              <li><i class="fa-solid fa-check text-brand-cyan mr-1"></i> সোশ্যাল ও ভিডিও ব্রাউজিং</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-cyan"></i> আনলিমিটেড ব্যান্ডউইথ</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-cyan"></i> ৫০ Mbps ফুল স্পিড</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-cyan"></i> ইউটিউব / ফেসবুক বাফারলেস</li>
             </ul>
           </div>
-          <button onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 text-slate-950 font-extrabold text-sm transition">
-            ৳১০ দিয়ে কিনুন
+          <button onclick="openPaymentModal('১ ঘণ্টা পাস', 10, 3600)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-cyan to-blue-600 hover:from-brand-cyan/90 hover:to-blue-700 text-slate-950 font-extrabold text-sm shadow-lg shadow-brand-cyan/30 transition active:scale-95 flex items-center justify-center gap-2">
+            ৳১০ দিয়ে কিনুন <i class="fa-solid fa-bolt text-xs"></i>
           </button>
         </div>
 
-        <!-- 1 Day -->
-        <div class="glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
+        <!-- Card 3: 1 Day Unlimited -->
+        <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-brand-pink/50 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between relative group">
+          <div class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-brand-pink text-white font-extrabold text-[10px] uppercase shadow-md">
+            সেরা ভ্যালু
+          </div>
           <div>
-            <h4 class="text-lg font-bold text-white">১ দিন পাস</h4>
-            <p class="text-xs text-slate-400 mt-1">২৪ ঘণ্টার প্যাকেজ</p>
+            <div class="w-10 h-10 rounded-xl bg-brand-pink/20 text-brand-pink flex items-center justify-center font-bold text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-calendar-day"></i>
+            </div>
+            <h4 class="text-lg font-bold text-white">১ দিন আনলিমিটেড</h4>
+            <p class="text-xs text-slate-400 mt-1">সারাদিন কোনো চিন্তা ছাড়াই চালান</p>
             <div class="my-4">
               <span class="text-3xl font-black text-white">৳৩০</span>
               <span class="text-xs text-slate-400">/ ২৪ ঘণ্টা</span>
             </div>
             <ul class="text-xs text-slate-300 space-y-2 mb-6">
-              <li><i class="fa-solid fa-check text-brand-pink mr-1"></i> ২৪ ঘণ্টা মেয়াদ</li>
-              <li><i class="fa-solid fa-check text-brand-pink mr-1"></i> নিয়মিত ব্যবহারের উপযোগী</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-pink"></i> ২৪ ঘণ্টা সম্পূর্ণ আনলিমিটেড</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-pink"></i> সর্বোচ্চ প্রাইওরিটি স্পিড</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-pink"></i> গেমিং ও হেভি ডাউনলোডিং</li>
             </ul>
           </div>
-          <button onclick="openPaymentModal('১ দিন পাস', 30, 86400)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 text-white font-extrabold text-sm transition">
-            ৳৩০ দিয়ে কিনুন
+          <button onclick="openPaymentModal('১ দিন পাস', 30, 86400)" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-purple-600 hover:from-brand-pink/90 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg shadow-brand-pink/20 transition active:scale-95 flex items-center justify-center gap-2">
+            ৳৩০ দিয়ে কিনুন <i class="fa-solid fa-arrow-right text-xs"></i>
           </button>
         </div>
 
-        <!-- 7 Days -->
-        <div class="glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
+        <!-- Card 4: VIP Pass -->
+        <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-amber-400/50 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between relative group">
           <div>
-            <h4 class="text-lg font-bold text-white">৭ দিন পাস</h4>
-            <p class="text-xs text-slate-400 mt-1">সাপ্তাহিক প্যাক</p>
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <h4 class="text-lg font-bold text-white">VIP ৭ দিন পাস</h4>
+            <p class="text-xs text-slate-400 mt-1">নিয়মিত ব্যবহারকারীদের জন্য</p>
             <div class="my-4">
               <span class="text-3xl font-black text-white">৳১৫০</span>
               <span class="text-xs text-slate-400">/ ৭ দিন</span>
             </div>
             <ul class="text-xs text-slate-300 space-y-2 mb-6">
-              <li><i class="fa-solid fa-check text-amber-400 mr-1"></i> ৭ দিন সেশন</li>
-              <li><i class="fa-solid fa-check text-amber-400 mr-1"></i> সাপোর্ট সুবিধা</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> ৭ দিন আনলিমিটেড এক্সেস</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> অটো-কানেক্ট মেমোরি</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> ২৪/৭ ডেডিকেটেড সাপোর্ট</li>
             </ul>
           </div>
-          <button onclick="openPaymentModal('৭ দিন পাস', 150, 604800)" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-extrabold text-sm border border-amber-400/30 transition">
-            ৳১৫০ দিয়ে কিনুন
+          <button onclick="openPaymentModal('VIP ৭ দিন পাস', 150, 604800)" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-extrabold text-sm border border-amber-400/30 transition active:scale-95 flex items-center justify-center gap-2">
+            ৳১৫০ দিয়ে কিনুন <i class="fa-solid fa-crown text-xs"></i>
           </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WHY TAWHID HOTSPOT & INSTRUCTIONS -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="glass-card p-6 rounded-2xl border border-white/5 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <div>
+          <h5 class="text-base font-bold text-white mb-1">পাসওয়ার্ড মুক্ত</h5>
+          <p class="text-xs text-slate-400 leading-relaxed">কোনো জটিল পাসওয়ার্ড মনে রাখার দরকার নেই। মোবাইল নাম্বার দিয়ে মুহূর্তে লগইন করুন।</p>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-2xl border border-white/5 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-brand-pink/10 text-brand-pink flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div>
+          <h5 class="text-base font-bold text-white mb-1">নিজের বিকাশে ১০০%</h5>
+          <p class="text-xs text-slate-400 leading-relaxed">সম্পূর্ণ সিকিউর দেশীয় পেমেন্ট। bKash ও Nagad পারসোনাল নম্বরে সহজে পেমেন্ট করুন।</p>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-2xl border border-white/5 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl shrink-0">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div>
+          <h5 class="text-base font-bold text-white mb-1">ডিভাইস সেফটি</h5>
+          <p class="text-xs text-slate-400 leading-relaxed">আপনার ডিভাইস সম্পূর্ণ আলাদা থাকবে। হটস্পটের অন্য কেউ আপনার ফাইল দেখতে পাবে না।</p>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- FOOTER -->
   <footer class="w-full max-w-5xl mx-auto p-6 text-center text-xs text-slate-500 relative z-10 border-t border-white/5">
+    <p class="mb-2">🇧🇩 TAWHID (HOTSPOT) — দ্রুত ও নিরাপদ ওয়াইফাই সেবা।</p>
+    <div class="flex justify-center items-center gap-4 text-slate-400 text-sm my-3">
+      <a href="https://web.facebook.com/reel/2195852891284350" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#" class="hover:text-brand-pink transition"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#" class="hover:text-emerald-400 transition"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
     <p>© 2026 TAWHID (HOTSPOT). All Rights Reserved.</p>
   </footer>
 
-  <!-- PAYMENT MODAL (bKash & Nagad Personal Only) -->
-  <div id="paymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden">
-    <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative border border-white/20">
-      <button onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+  <!-- ================= PAYMENT MODAL ================= -->
+  <div id="paymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-opacity duration-300">
+    <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative border border-white/20 shadow-2xl animate-float">
+      
+      <button onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
@@ -285,93 +397,131 @@
         <span id="selectedPkgBadge" class="inline-block px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold mb-2">
           ১ ঘণ্টা পাস - ৳১০
         </span>
-        <h3 class="text-xl font-bold text-white">পেমেন্ট সম্পন্ন করুন</h3>
+        <h3 class="text-xl font-bold text-white">সহজ পেমেন্ট করুন</h3>
+        <p class="text-xs text-slate-400 mt-1">আপনার পছন্দের মাধ্যমে পেমেন্ট সম্পন্ন করুন</p>
       </div>
 
-      <!-- Only bKash & Nagad -->
-      <div class="grid grid-cols-2 gap-2 mb-5 p-1 bg-slate-900/80 rounded-2xl border border-white/5">
-        <button type="button" onclick="selectPayMethod('bkash')" id="tab-bkash" class="py-2.5 rounded-xl font-bold text-xs bg-brand-bkash text-white">
-          bKash Personal
+      <!-- Payment Method Switcher Tabs (bKash & Nagad Only) -->
+      <div class="grid grid-cols-2 gap-2 mb-6 p-1 bg-slate-900/80 rounded-2xl border border-white/5">
+        <button type="button" onclick="selectPayMethod('bkash')" id="tab-bkash" class="py-2.5 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition bg-brand-bkash text-white shadow-lg">
+          <i class="fa-solid fa-mobile-screen"></i> bKash
         </button>
-        <button type="button" onclick="selectPayMethod('nagad')" id="tab-nagad" class="py-2.5 rounded-xl font-bold text-xs text-slate-400 hover:text-white">
-          Nagad Personal
+        <button type="button" onclick="selectPayMethod('nagad')" id="tab-nagad" class="py-2.5 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition text-slate-400 hover:text-white">
+          <i class="fa-solid fa-wallet"></i> Nagad
         </button>
       </div>
 
-      <div class="bg-slate-900/90 rounded-2xl p-4 border border-white/10 mb-5 text-xs space-y-2">
+      <!-- Personal Instruction Box -->
+      <div class="bg-slate-900/90 rounded-2xl p-4 border border-white/10 mb-6 text-xs space-y-2">
         <div class="flex justify-between items-center text-slate-300">
-          <span>মাধ্যম: <strong id="methodLabel" class="text-white">bKash Personal</strong></span>
-          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Send Money</span>
+          <span>টাইপ: <strong class="text-white">Send Money</strong></span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Personal</span>
         </div>
         <div class="flex justify-between items-center bg-slate-950 p-2.5 rounded-xl border border-white/5">
           <span id="merchantNumber" class="font-mono text-sm font-bold text-brand-cyan">01788964128</span>
-          <button type="button" onclick="copyNumber()" class="px-2.5 py-1 bg-brand-cyan/20 text-brand-cyan rounded-lg font-bold text-[11px]">
-            কপি
+          <button type="button" onclick="copyNumber()" class="px-2.5 py-1 bg-brand-cyan/20 text-brand-cyan hover:bg-brand-cyan hover:text-slate-950 rounded-lg font-bold text-[11px] transition">
+            <i class="fa-regular fa-copy"></i> কপি
           </button>
         </div>
-        <p class="text-[11px] text-slate-400">
-          উল্লেখিত নম্বরে ঠিক <strong id="modalAmountText" class="text-white">৳১০</strong> পাঠিয়ে নিচে আপনার নম্বর ও TrxID দিন।
+        <p class="text-[11px] text-slate-400 italic">
+          - উল্লেখিত নম্বরে ঠিক <strong id="modalAmountText" class="text-white">৳১০</strong> টাকা পাঠিয়ে নিচের বক্সে আপনার নম্বর ও TrxID দিন।
         </p>
       </div>
 
-      <form onsubmit="verifyAndActivate(event)" class="space-y-4">
+      <!-- Verification Form -->
+      <form id="paymentForm" onsubmit="verifyAndActivate(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">আপনার মোবাইল নম্বর</label>
-          <input type="tel" id="userPhone" required placeholder="017XXXXXXXX" pattern="01[3-9][0-9]{8}" class="w-full bg-slate-950/80 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white font-mono">
+          <div class="relative">
+            <i class="fa-solid fa-phone absolute left-3 top-3.5 text-slate-500 text-xs"></i>
+            <input type="tel" id="userPhone" required placeholder="017XXXXXXXX" pattern="01[3-9][0-9]{8}" class="w-full bg-slate-950/80 border border-white/10 rounded-xl py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition font-mono">
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Transaction ID (TrxID)</label>
-          <input type="text" id="trxIdInput" required placeholder="যেমন: 9X7A2K1M" class="w-full bg-slate-950/80 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white uppercase font-mono">
+          <div class="relative">
+            <i class="fa-solid fa-receipt absolute left-3 top-3.5 text-slate-500 text-xs"></i>
+            <input type="text" id="trxIdInput" required placeholder="e.g. B7A9X2M1KL" class="w-full bg-slate-950/80 border border-white/10 rounded-xl py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition uppercase font-mono tracking-wider">
+          </div>
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink text-white font-extrabold text-sm">
-          পেমেন্ট সাবমিট করুন
+        <button type="submit" id="submitPayBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink hover:opacity-95 text-white font-extrabold text-sm shadow-xl transition active:scale-95 flex items-center justify-center gap-2 mt-2">
+          <span>পেমেন্ট ভেরিফাই ও নেট চালুকরণ</span>
+          <i class="fa-solid fa-arrow-right"></i>
         </button>
       </form>
+
     </div>
   </div>
 
-  <!-- FLOATING AI ASSISTANT -->
+  <!-- ================= FLOATING AI CHAT ASSISTANT ================= -->
   <div class="fixed bottom-5 right-5 z-40">
-    <button onclick="toggleAiChat()" class="w-14 h-14 rounded-full bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px] shadow-2xl">
-      <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-brand-cyan">
-        <i class="fa-solid fa-robot text-xl"></i>
+    <button onclick="toggleAiChat()" class="relative group w-14 h-14 rounded-full bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px] shadow-2xl shadow-brand-cyan/40 transition transform hover:scale-110 active:scale-95">
+      <div class="w-full h-full bg-slate-950 rounded-full flex items-center justify-center text-white">
+        <i class="fa-solid fa-wand-magic-sparkles text-xl text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-pink animate-spin-slow"></i>
       </div>
+      <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
     </button>
   </div>
 
-  <div id="aiChatModal" class="fixed bottom-24 right-5 z-40 w-[92vw] sm:w-[370px] h-[460px] glass-modal rounded-3xl border border-white/15 shadow-2xl flex flex-col hidden overflow-hidden">
+  <div id="aiChatModal" class="fixed bottom-24 right-5 z-40 w-[92vw] sm:w-[380px] h-[500px] glass-modal rounded-3xl border border-white/15 shadow-2xl flex flex-col hidden overflow-hidden transition-all duration-300">
+    
     <div class="p-4 bg-slate-900/90 border-b border-white/10 flex justify-between items-center">
-      <div>
-        <h4 class="text-sm font-bold text-white">TAWHID AI সাপোর্ট</h4>
-        <p class="text-[10px] text-slate-400">নেট, পেমেন্ট ও কাস্টমার কেয়ার সহায়তা</p>
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-pink p-[1px]">
+          <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center text-brand-cyan">
+            <i class="fa-solid fa-bot text-xs"></i>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
+            TAWHID AI হেল্পার <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-cyan/20 text-brand-cyan">AI</span>
+          </h4>
+          <p class="text-[10px] text-slate-400">TAWHID (HOTSPOT) স্মার্ট অ্যাসিস্ট্যান্ট</p>
+        </div>
       </div>
-      <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white text-sm p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
     </div>
 
     <div id="chatMessages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs">
-      <div class="bg-slate-900/90 p-3 rounded-2xl border border-white/10 text-slate-200 leading-relaxed">
-        স্বাগতম! নেট না চললে কী করবেন, কীভাবে পেমেন্ট করবেন বা কাস্টমার কেয়ারের সাথে কীভাবে যোগাযোগ করবেন—জানতে নিচের বাটনে চাপুন বা প্রশ্ন লিখুন।
+      <div class="flex items-start gap-2 max-w-[88%]">
+        <div class="w-6 h-6 rounded-lg bg-brand-cyan/20 text-brand-cyan flex items-center justify-center shrink-0 text-[10px]">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="bg-slate-900/90 p-3 rounded-2xl rounded-tl-none border border-white/10 text-slate-200 leading-relaxed">
+          হ্যালো! আমি TAWHID (HOTSPOT) AI অ্যাসিস্ট্যান্ট। 📶<br>নেট না চললে কী করবেন, কীভাবে পেমেন্ট করবেন বা কাস্টমার কেয়ারে কীভাবে যোগাযোগ করবেন—জানতে প্রশ্ন করুন!
+        </div>
       </div>
     </div>
 
     <div class="px-3 py-2 bg-slate-900/50 border-t border-white/5 flex gap-1.5 overflow-x-auto text-[10px]">
-      <button type="button" onclick="askPreset('net')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 whitespace-nowrap">নেট না চললে কী করবো?</button>
-      <button type="button" onclick="askPreset('pay')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 whitespace-nowrap">পেমেন্ট কীভাবে করবো?</button>
-      <button type="button" onclick="askPreset('support')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 whitespace-nowrap">কাস্টমার কেয়ার</button>
+      <button onclick="sendQuickQuery('নেট না চললে কী করবো?')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
+        📶 নেট না চললে কী করবো?
+      </button>
+      <button onclick="sendQuickQuery('পেমেন্ট কীভাবে করবো?')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
+        💳 পেমেন্ট কীভাবে করবো?
+      </button>
+      <button onclick="sendQuickQuery('কাস্টমার কেয়ার যোগাযোগ')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
+        🎧 কাস্টমার কেয়ার
+      </button>
     </div>
 
     <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-950 border-t border-white/10 flex items-center gap-2">
-      <input type="text" id="chatInput" placeholder="প্রশ্ন লিখুন..." class="flex-grow bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-      <button type="submit" class="w-8 h-8 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-pink text-white flex items-center justify-center">
+      <input type="text" id="chatInput" placeholder="আপনার প্রশ্ন লিখুন..." class="flex-grow bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan">
+      <button type="submit" class="w-8 h-8 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-pink text-white flex items-center justify-center shrink-0 hover:opacity-90 transition">
         <i class="fa-solid fa-paper-plane text-xs"></i>
       </button>
     </form>
+
   </div>
 
+  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
 
+  <!-- ================= JAVASCRIPT CORE LOGIC ================= -->
   <script>
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
@@ -388,43 +538,54 @@
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.r = Math.random() * 2 + 0.6;
-        this.dx = (Math.random() - 0.5) * 0.5;
-        this.dy = (Math.random() - 0.5) * 0.5;
+        this.radius = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.color = Math.random() > 0.5 ? 'rgba(0, 242, 254, ' : 'rgba(255, 0, 128, ';
+        this.alpha = Math.random() * 0.5 + 0.1;
       }
       update() {
-        this.x += this.dx;
-        this.y += this.dy;
-        if (this.x < 0 || this.x > canvas.width) this.dx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.dy *= -1;
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.y > canvas.height) this.y = 0;
       }
       draw() {
-        ctx.fillStyle = 'rgba(0, 242, 254, 0.25)';
+        ctx.fillStyle = this.color + this.alpha + ')';
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    for (let i = 0; i < 35; i++) particles.push(new Particle());
-    function animateBg() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animateBg);
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
     }
-    animateBg();
+
+    function animateCanvas() {
+      requestAnimationFrame(animateCanvas);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+    }
+    animateCanvas();
 
     let currentPkg = { name: '১ ঘণ্টা পাস', price: 10, seconds: 3600 };
     let selectedMethod = 'bkash';
     let timerInterval = null;
 
-    function showToast(msg) {
-      const box = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      el.className = 'bg-slate-900 border border-brand-cyan/40 text-white text-xs px-4 py-3 rounded-xl shadow-lg';
-      el.innerText = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'glass-card border border-brand-cyan/40 text-white text-xs px-4 py-3 rounded-2xl shadow-xl';
+      toast.innerText = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
     }
 
     function openPaymentModal(name, price, seconds) {
@@ -442,43 +603,39 @@
       selectedMethod = method;
       const bkashTab = document.getElementById('tab-bkash');
       const nagadTab = document.getElementById('tab-nagad');
-      const label = document.getElementById('methodLabel');
-      const num = document.getElementById('merchantNumber');
+      const numEl = document.getElementById('merchantNumber');
 
       if (method === 'bkash') {
-        bkashTab.className = 'py-2.5 rounded-xl font-bold text-xs bg-brand-bkash text-white';
-        nagadTab.className = 'py-2.5 rounded-xl font-bold text-xs text-slate-400 hover:text-white';
-        label.innerText = 'bKash Personal';
-        num.innerText = '01788964128';
+        bkashTab.className = 'py-2.5 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition bg-brand-bkash text-white shadow-lg';
+        nagadTab.className = 'py-2.5 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition text-slate-400 hover:text-white';
+        numEl.innerText = '01788964128';
       } else {
-        nagadTab.className = 'py-2.5 rounded-xl font-bold text-xs bg-brand-nagad text-slate-950';
-        bkashTab.className = 'py-2.5 rounded-xl font-bold text-xs text-slate-400 hover:text-white';
-        label.innerText = 'Nagad Personal';
-        num.innerText = '01581521009';
+        nagadTab.className = 'py-2.5 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition bg-brand-nagad text-slate-950 shadow-lg';
+        bkashTab.className = 'py-2.5 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition text-slate-400 hover:text-white';
+        numEl.innerText = '01581521009';
       }
     }
 
     function copyNumber() {
-      const txt = document.getElementById('merchantNumber').innerText;
-      navigator.clipboard.writeText(txt);
-      showToast('নম্বর কপি হয়েছে: ' + txt);
+      const num = document.getElementById('merchantNumber').innerText;
+      navigator.clipboard.writeText(num);
+      showToast('নম্বর কপি হয়েছে: ' + num);
     }
 
-    function startSession(label, totalSeconds) {
+    function startSession(seconds) {
       clearInterval(timerInterval);
       document.getElementById('activeDashboard').classList.remove('hidden');
-      document.getElementById('activePlanLabel').innerText = label + ' সচল আছে';
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium';
       document.getElementById('statusText').innerText = 'ইন্টারনেট সচল';
 
-      let rem = totalSeconds;
-      const renderTime = () => {
+      let rem = seconds;
+      const updateTimer = () => {
         const h = String(Math.floor(rem / 3600)).padStart(2, '0');
         const m = String(Math.floor((rem % 3600) / 60)).padStart(2, '0');
         const s = String(rem % 60).padStart(2, '0');
         document.getElementById('countdownTimer').innerText = `${h}:${m}:${s}`;
       };
-      renderTime();
+      updateTimer();
 
       timerInterval = setInterval(() => {
         if (rem <= 0) {
@@ -487,13 +644,13 @@
           return;
         }
         rem--;
-        renderTime();
+        updateTimer();
       }, 1000);
     }
 
-    function startFreeTrial() {
-      startSession('৩০ মিনিট ফ্রি ট্রায়াল', 1800);
-      showToast('৩০ মিনিট ফ্রি ট্রায়াল শুরু হয়েছে!');
+    function activateFreeTrial() {
+      startSession(1800);
+      showToast('৩০ মিনিট ফ্রি ট্রায়াল চালু হয়েছে!');
     }
 
     function verifyAndActivate(e) {
@@ -501,14 +658,14 @@
       const trx = document.getElementById('trxIdInput').value.trim();
       if (!trx) return;
       closePaymentModal();
-      startSession(`${currentPkg.name} (TrxID: ${trx})`, currentPkg.seconds);
-      showToast('রিকোয়েস্ট গ্রহণ করা হয়েছে! সেশন শুরু হয়েছে।');
+      startSession(currentPkg.seconds);
+      showToast(`TrxID (${trx}) গ্রহণ করা হয়েছে! সেশন শুরু হয়েছে।`);
     }
 
     function disconnectWifi() {
       clearInterval(timerInterval);
       document.getElementById('activeDashboard').classList.add('hidden');
-      document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium';
+      document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium animate-pulse';
       document.getElementById('statusText').innerText = 'ইন্টারনেট লকড';
     }
 
@@ -516,52 +673,46 @@
       document.getElementById('aiChatModal').classList.toggle('hidden');
     }
 
-    function appendMsg(text, isUser = false) {
+    function appendChatBubble(text, sender = 'ai') {
       const box = document.getElementById('chatMessages');
       const div = document.createElement('div');
-      div.className = isUser
-        ? 'bg-brand-cyan/20 border border-brand-cyan/30 text-white p-3 rounded-2xl ml-auto max-w-[85%]'
-        : 'bg-slate-900/90 border border-white/10 text-slate-200 p-3 rounded-2xl max-w-[85%] leading-relaxed';
+      if (sender === 'user') {
+        div.className = 'bg-brand-cyan/20 border border-brand-cyan/30 text-white p-3 rounded-2xl rounded-tr-none ml-auto max-w-[85%] leading-relaxed';
+      } else {
+        div.className = 'bg-slate-900/90 border border-white/10 text-slate-200 p-3 rounded-2xl rounded-tl-none max-w-[88%] leading-relaxed';
+      }
       div.innerText = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
 
-    function getSupportReply(q) {
-      const text = q.toLowerCase();
-      if (text.includes('নেট') || text.includes('চল') || text.includes('স্পিড') || text.includes('net')) {
-        return 'নেট না চললে: ১) ওয়াইফাই অফ করে আবার কানেক্ট করুন, ২) ব্রাউজারে এই পোর্টাল পেজ খুলে প্যাকেজ বা ট্রায়াল চালু আছে কি না দেখুন, ৩) পিক আওয়ারে একাধিক ইউজার থাকলে স্পিড কিছুটা কমতে পারে।';
+    function replySupport(query) {
+      const q = query.toLowerCase();
+      if (q.includes('নেট') || q.includes('চল') || q.includes('স্পিড') || q.includes('কানেক্ট')) {
+        return 'নেট না চললে:\n১. ফোনের Wi-Fi অফ করে আবার কানেক্ট করুন।\n২. ব্রাউজারে পোর্টাল পেজ খুলে দেখুন আপনার ট্রায়াল বা প্যাকেজ সচল আছে কি না।\n৩. একসাথে একাধিক ইউজার যুক্ত থাকলে স্পিড কিছুটা ভাগ হতে পারে।';
       }
-      if (text.includes('পেমেন্ট') || text.includes('বিকাশ') || text.includes('নগদ') || text.includes('bkash') || text.includes('nagad')) {
-        return 'পেমেন্ট করতে: প্যাকেজ সিলেক্ট করে bKash Personal (01788964128) অথবা Nagad Personal (01581521009)-এ নির্ধারিত টাকা পাঠান, তারপর আপনার নম্বর ও TrxID সাবমিট করুন।';
+      if (q.includes('পেমেন্ট') || q.includes('বিকাশ') || q.includes('নগদ') || q.includes('bkash') || q.includes('nagad')) {
+        return 'পেমেন্ট করার নিয়ম:\n১. পছন্দের প্যাকেজ সিলেক্ট করে bKash Personal (01788964128) অথবা Nagad Personal (01581521009)-এ নির্ধারিত টাকা পাঠান।\n২. আপনার মোবাইল নম্বর ও Transaction ID (TrxID) সাবমিট করুন।';
       }
-      if (text.includes('কাস্টমার') || text.includes('যোগাযোগ') || text.includes('সাপোর্ট') || text.includes('support')) {
-        return 'সাহায্য বা কাস্টমার কেয়ার যোগাযোগের জন্য পেমেন্ট/সাপোর্ট নম্বর 01788964128 অথবা 01581521009-এ আপনার মোবাইল নম্বর ও TrxID উল্লেখ করে যোগাযোগ করুন।';
+      if (q.includes('কাস্টমার') || q.includes('যোগাযোগ') || q.includes('সাপোর্ট') || q.includes('হেল্প')) {
+        return 'কাস্টমার কেয়ার / সাপোর্টে যোগাযোগ করতে:\nপেমেন্ট বা সাপোর্ট নম্বর 01788964128 অথবা 01581521009-এ আপনার মোবাইল নম্বর ও TrxID জানিয়ে যোগাযোগ করুন।';
       }
-      return 'আপনি নেট না চললে কী করবেন, কীভাবে পেমেন্ট করবেন (bKash: 01788964128, Nagad: 01581521009), অথবা কাস্টমার কেয়ারের সাথে যোগাযোগ সম্পর্কে প্রশ্ন করতে পারেন।';
+      return 'আপনি নেট না চললে কী করবেন, কীভাবে পেমেন্ট করবেন (bKash: 01788964128, Nagad: 01581521009), অথবা কাস্টমার কেয়ারের সাথে যোগাযোগ সম্পর্কে জানতে পারেন।';
     }
 
-    function askPreset(type) {
-      if (type === 'net') {
-        appendMsg('নেট না চললে কী করবো?', true);
-        appendMsg(getSupportReply('নেট না চললে'));
-      } else if (type === 'pay') {
-        appendMsg('পেমেন্ট কীভাবে করবো?', true);
-        appendMsg(getSupportReply('পেমেন্ট কীভাবে'));
-      } else {
-        appendMsg('কাস্টমার কেয়ারে কীভাবে যোগাযোগ করবো?', true);
-        appendMsg(getSupportReply('কাস্টমার কেয়ার'));
-      }
+    function sendQuickQuery(text) {
+      appendChatBubble(text, 'user');
+      appendChatBubble(replySupport(text), 'ai');
     }
 
     function handleChatSubmit(e) {
       e.preventDefault();
-      const inp = document.getElementById('chatInput');
-      const val = inp.value.trim();
+      const input = document.getElementById('chatInput');
+      const val = input.value.trim();
       if (!val) return;
-      appendMsg(val, true);
-      inp.value = '';
-      appendMsg(getSupportReply(val));
+      appendChatBubble(val, 'user');
+      input.value = '';
+      appendChatBubble(replySupport(val), 'ai');
     }
   </script>
 </body>
