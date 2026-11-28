@@ -3,35 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TAWHID (HOTSPOT) | ১ মাস Wi-Fi পাস</title>
+  <title>TAWHID (HOTSPOT) | Wi-Fi Pass</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script>
-    if (window.tailwind) {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                cyan: '#00f2fe',
-                violet: '#7928ca',
-                pink: '#ff0080',
-                bkash: '#e2136e',
-                nagad: '#f7941d',
-              }
-            },
-            fontFamily: {
-              sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
-            }
-          }
-        }
-      };
-    }
-  </script>
   <style>
     html, body {
       background-color: #020617;
@@ -39,249 +16,31 @@
       font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
     }
     .glass-card {
-      background: rgba(18, 24, 38, 0.72);
+      background: rgba(18, 24, 38, 0.75);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    }
-    .glass-modal {
-      background: rgba(11, 15, 25, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .neon-border-cyan {
-      box-shadow: 0 0 18px rgba(0, 242, 254, 0.35);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
     }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
 
-  <header class="w-full max-w-4xl mx-auto p-4 sm:p-6 flex justify-between items-center">
+  <header class="w-full max-w-2xl mx-auto p-5 flex justify-between items-center">
     <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-cyan via-brand-violet to-brand-pink p-[2px]">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-purple-600 to-pink-500 p-[2px]">
         <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-          <i class="fa-solid fa-wifi text-brand-cyan text-lg"></i>
+          <i class="fa-solid fa-wifi text-cyan-400 text-lg"></i>
         </div>
       </div>
       <div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-white">
-          TAWHID (HOTSPOT) <span class="text-xs text-brand-pink font-semibold px-2 py-0.5 rounded-full bg-brand-pink/10 border border-brand-pink/30">১ মাস পাস</span>
-        </h1>
-        <p class="text-xs text-slate-400">হাই-স্পিড শেয়ার্ড ওয়াইফাই নেটওয়ার্ক</p>
+        <h1 class="text-xl font-extrabold text-white">TAWHID (HOTSPOT)</h1>
+        <p class="text-xs text-slate-400">সিক্রেট কি দিয়ে Wi-Fi পাসওয়ার্ড নিন</p>
       </div>
     </div>
 
-    <div id="accessBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
-      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-      <span id="accessBadgeText">পাসওয়ার্ড লকড</span>
-    </div>
+    <span id="statusPill" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+      লকড
+    </span>
   </header>
 
-  <main class="w-full max-w-4xl mx-auto px-4 py-4 flex-grow">
-    <div id="unlockedCard" class="hidden mb-8 glass-card rounded-3xl p-6 sm:p-8 border-2 border-emerald-400/60">
-      <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold mb-2">
-        মার্চেন্ট পেমেন্ট যাচাইকৃত • ১ মাস পাস সচল
-      </span>
-      <h2 class="text-2xl font-extrabold text-white mb-1">আপনার Wi-Fi পাসওয়ার্ড প্রস্তুত</h2>
-      <p id="verifiedMetaText" class="text-xs text-slate-400 mb-5 font-mono"></p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="bg-slate-950/90 border border-white/10 rounded-2xl p-4">
-          <span class="text-xs text-slate-400 block mb-1">Wi-Fi নেটওয়ার্ক (SSID)</span>
-          <div class="flex justify-between items-center gap-2">
-            <span id="revealedSsid" class="text-base sm:text-lg font-extrabold font-mono text-brand-cyan break-all"></span>
-            <button type="button" onclick="copyText(document.getElementById('revealedSsid').innerText, 'Wi-Fi নাম কপি হয়েছে')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-white font-bold">কপি</button>
-          </div>
-        </div>
-
-        <div class="bg-slate-950/90 border border-emerald-400/30 rounded-2xl p-4">
-          <span class="text-xs text-slate-400 block mb-1">Wi-Fi পাসওয়ার্ড</span>
-          <div class="flex justify-between items-center gap-2">
-            <span id="revealedPassword" class="text-base sm:text-lg font-extrabold font-mono text-emerald-400 break-all"></span>
-            <button type="button" onclick="copyText(document.getElementById('revealedPassword').innerText, 'Wi-Fi পাসওয়ার্ড কপি হয়েছে')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-extrabold">কপি করুন</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-brand-cyan/50 neon-border-cyan">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div class="space-y-3 max-w-xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold">
-            <i class="fa-solid fa-shield-check"></i> মার্চেন্ট গেটওয়ে যাচাই • ৩০ দিন মেয়াদ
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            ১ মাস পাস <span class="text-brand-cyan">(৳৩০০)</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            মার্চেন্ট গেটওয়ে থেকে পেমেন্ট সম্পন্ন বা যাচাইকৃত <strong class="text-white">TrxID</strong> ছাড়া Wi-Fi পাসওয়ার্ড আনলক হবে না।
-          </p>
-        </div>
-
-        <div class="w-full md:w-auto min-w-[230px] bg-slate-900/80 border border-white/10 rounded-2xl p-5 text-center">
-          <span class="text-xs text-slate-400 block">মাসিক প্যাকেজ মূল্য</span>
-          <div class="text-4xl font-black text-white my-2">৳৩০০</div>
-          <span class="text-xs text-slate-400 block mb-4">/ ৩০ দিন</span>
-          <button type="button" onclick="openPaymentModal()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink text-white font-extrabold text-sm">
-            এখনই কিনুন ও পাসওয়ার্ড নিন
-          </button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="w-full max-w-4xl mx-auto p-6 text-center text-xs text-slate-500 border-t border-white/5">
-    <p>© 2026 TAWHID (HOTSPOT). All Rights Reserved.</p>
-  </footer>
-
-  <div id="paymentModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md hidden">
-    <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-7 relative border border-white/20">
-      <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="text-center mb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold mb-2">
-          ১ মাস পাস - ৳৩০০
-        </span>
-        <h3 class="text-xl font-bold text-white">মার্চেন্ট পেমেন্ট ও যাচাই</h3>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2 mb-4 p-1 bg-slate-900/90 rounded-2xl border border-white/5">
-        <button type="button" onclick="selectPayMethod('bkash')" id="tab-bkash" class="py-2 rounded-xl font-bold text-xs bg-brand-bkash text-white">bKash</button>
-        <button type="button" onclick="selectPayMethod('nagad')" id="tab-nagad" class="py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300">Nagad</button>
-      </div>
-
-      <button type="button" onclick="startMerchantCheckout()" class="w-full py-2.5 px-4 mb-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold text-xs transition">
-        মার্চেন্ট পেমেন্ট গেটওয়ে খুলুন (৳৩০০)
-      </button>
-
-      <form id="paymentForm" onsubmit="verifyAndGetPassword(event)" class="space-y-3.5">
-        <input type="tel" id="userPhone" required placeholder="আপনার মোবাইল নম্বর (017XXXXXXXX)" pattern="01[3-9][0-9]{8}" class="w-full bg-slate-950/90 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white font-mono">
-        <input type="text" id="trxIdInput" required placeholder="Transaction ID / Reference" class="w-full bg-slate-950/90 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white uppercase font-mono">
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink text-white font-extrabold text-sm">
-          মার্চেন্ট API দিয়ে ভেরিফাই করুন
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
-
-  <script>
-    let selectedMethod = 'bkash';
-
-    function showToast(msg) {
-      const box = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      el.className = 'glass-card border border-brand-cyan/40 text-white text-xs px-4 py-2.5 rounded-2xl shadow-xl';
-      el.innerText = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
-    }
-
-    function copyText(val, doneMsg) {
-      if (!val) return;
-      navigator.clipboard?.writeText(val).catch(() => {});
-      showToast(doneMsg || 'কপি হয়েছে');
-    }
-
-    function openPaymentModal() {
-      document.getElementById('paymentModal').classList.remove('hidden');
-    }
-
-    function closePaymentModal() {
-      document.getElementById('paymentModal').classList.add('hidden');
-    }
-
-    function selectPayMethod(method) {
-      selectedMethod = method;
-      const b = document.getElementById('tab-bkash');
-      const n = document.getElementById('tab-nagad');
-      if (method === 'bkash') {
-        b.className = 'py-2 rounded-xl font-bold text-xs bg-brand-bkash text-white';
-        n.className = 'py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300';
-      } else {
-        n.className = 'py-2 rounded-xl font-bold text-xs bg-brand-nagad text-slate-950';
-        b.className = 'py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300';
-      }
-    }
-
-    async function startMerchantCheckout() {
-      const phone = document.getElementById('userPhone').value.trim();
-      try {
-        const res = await fetch('/api/create-payment', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ method: selectedMethod, amount: 300, phone: phone || undefined })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok && data.checkoutUrl) {
-          window.open(data.checkoutUrl, '_blank', 'noopener,noreferrer');
-          return;
-        }
-        showToast(data.message || 'মার্চেন্ট গেটওয়ে API কনফিগার করা প্রয়োজন।');
-      } catch (_) {
-        showToast('পেমেন্ট গেটওয়ে শুরু করা যায়নি।');
-      }
-    }
-
-    function showUnlockedWifi(ssid, password, phone, trxId) {
-      document.getElementById('revealedSsid').innerText = ssid;
-      document.getElementById('revealedPassword').innerText = password;
-      document.getElementById('verifiedMetaText').innerText = 'নম্বর: ' + phone + ' • TrxID: ' + trxId + ' • মেয়াদ: ৩০ দিন';
-      document.getElementById('unlockedCard').classList.remove('hidden');
-      document.getElementById('accessBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold';
-      document.getElementById('accessBadgeText').innerText = 'পাসওয়ার্ড আনলকড';
-      try {
-        localStorage.setItem('tawhid_wifi_unlock', JSON.stringify({ ssid, password, phone, trxId }));
-      } catch (_) {}
-    }
-
-    async function verifyAndGetPassword(e) {
-      e.preventDefault();
-      const phone = document.getElementById('userPhone').value.trim();
-      const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
-
-      if (!/^01[3-9]\\d{8}$/.test(phone)) {
-        showToast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');
-        return;
-      }
-      if (!/^[A-Z0-9]{6,25}$/.test(trxId)) {
-        showToast('সঠিক Transaction ID / Reference লিখুন।');
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ phone, trxId, method: selectedMethod, amount: 300 })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false || !data.wifiPassword) {
-          showToast(data.message || 'মার্চেন্ট গেটওয়ে থেকে পেমেন্ট যাচাই হয়নি।');
-          return;
-        }
-        closePaymentModal();
-        showUnlockedWifi(data.ssid, data.wifiPassword, phone, trxId);
-        showToast('মার্চেন্ট পেমেন্ট নিশ্চিত হয়েছে! Wi-Fi পাসওয়ার্ড আনলক করা হয়েছে।');
-        document.getElementById('paymentForm').reset();
-      } catch (_) {
-        showToast('সার্ভারে ভেরিফিকেশন সম্পন্ন করা যায়নি।');
-      }
-    }
-
-    (function restoreSavedWifi() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('tawhid_wifi_unlock') || 'null');
-        if (saved && saved.wifiPassword) {
-          showUnlockedWifi(saved.ssid, saved.password, saved.phone, saved.trxId);
-        }
-      } catch (_) {}
-    })();
-  </script>
-</body>
-</html>
+  <main class="w-full max-w-2xl mx-
