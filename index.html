@@ -522,7 +522,7 @@
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
 
   <!-- ================= JAVASCRIPT CORE LOGIC ================= -->
-  <script>
+ <script>
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -618,52 +618,67 @@
 
     function copyNumber() {
       const num = document.getElementById('merchantNumber').innerText;
-      navigator.clipboard.writeText(num);
+      navigator.clipboard?.writeText(num);
       showToast('নম্বর কপি হয়েছে: ' + num);
     }
 
-    function startSession(seconds) {
+    function startSessionUntil(endTimestamp) {
       clearInterval(timerInterval);
+      localStorage.setItem('tawhid_hotspot_end', String(endTimestamp));
       document.getElementById('activeDashboard').classList.remove('hidden');
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium';
       document.getElementById('statusText').innerText = 'ইন্টারনেট সচল';
 
-      let rem = seconds;
-      const updateTimer = () => {
+      const tick = () => {
+        const rem = Math.max(0, Math.floor((endTimestamp - Date.now()) / 1000));
         const h = String(Math.floor(rem / 3600)).padStart(2, '0');
         const m = String(Math.floor((rem % 3600) / 60)).padStart(2, '0');
         const s = String(rem % 60).padStart(2, '0');
         document.getElementById('countdownTimer').innerText = `${h}:${m}:${s}`;
-      };
-      updateTimer();
 
-      timerInterval = setInterval(() => {
         if (rem <= 0) {
           clearInterval(timerInterval);
           disconnectWifi();
-          return;
         }
-        rem--;
-        updateTimer();
-      }, 1000);
+      };
+
+      tick();
+      timerInterval = setInterval(tick, 1000);
     }
 
     function activateFreeTrial() {
-      startSession(1800);
+      if (localStorage.getItem('tawhid_trial_used') === '1') {
+        showToast('এই ডিভাইসে ফ্রি ট্রায়াল ইতিমধ্যে ব্যবহৃত হয়েছে। প্যাকেজ নির্বাচন করুন।');
+        return;
+      }
+      localStorage.setItem('tawhid_trial_used', '1');
+      startSessionUntil(Date.now() + 1800 * 1000);
       showToast('৩০ মিনিট ফ্রি ট্রায়াল চালু হয়েছে!');
     }
 
     function verifyAndActivate(e) {
       e.preventDefault();
-      const trx = document.getElementById('trxIdInput').value.trim();
-      if (!trx) return;
+      const phone = document.getElementById('userPhone').value.trim();
+      const trx = document.getElementById('trxIdInput').value.trim().toUpperCase();
+
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        showToast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');
+        return;
+      }
+      if (!/^[A-Z0-9]{6,20}$/.test(trx)) {
+        showToast('সঠিক Transaction ID (TrxID) লিখুন।');
+        return;
+      }
+
       closePaymentModal();
-      startSession(currentPkg.seconds);
+      startSessionUntil(Date.now() + currentPkg.seconds * 1000);
       showToast(`TrxID (${trx}) গ্রহণ করা হয়েছে! সেশন শুরু হয়েছে।`);
+      document.getElementById('paymentForm').reset();
     }
 
     function disconnectWifi() {
       clearInterval(timerInterval);
+      localStorage.removeItem('tawhid_hotspot_end');
       document.getElementById('activeDashboard').classList.add('hidden');
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium animate-pulse';
       document.getElementById('statusText').innerText = 'ইন্টারনেট লকড';
@@ -697,7 +712,7 @@
       if (q.includes('কাস্টমার') || q.includes('যোগাযোগ') || q.includes('সাপোর্ট') || q.includes('হেল্প')) {
         return 'কাস্টমার কেয়ার / সাপোর্টে যোগাযোগ করতে:\nপেমেন্ট বা সাপোর্ট নম্বর 01788964128 অথবা 01581521009-এ আপনার মোবাইল নম্বর ও TrxID জানিয়ে যোগাযোগ করুন।';
       }
-      return 'আপনি নেট না চললে কী করবেন, কীভাবে পেমেন্ট করবেন (bKash: 01788964128, Nagad: 01581521009), অথবা কাস্টমার কেয়ারের সাথে যোগাযোগ সম্পর্কে জানতে পারেন।';
+      return 'আপনি নেট না চললে কী করবেন, কীভাবে পেমেন্ট করবেন (bKash: 01788964128, Nagad: 01581521009), অথবা কাস্টমার কেয়ারের সাথে যোগাযোগ সম্পর্কে প্রশ্ন করতে পারেন।';
     }
 
     function sendQuickQuery(text) {
@@ -714,6 +729,17 @@
       input.value = '';
       appendChatBubble(replySupport(val), 'ai');
     }
+
+    (function restoreSession() {
+      const savedEnd = Number(localStorage.getItem('tawhid_hotspot_end') || 0);
+      if (savedEnd > Date.now()) {
+        startSessionUntil(savedEnd);
+      } else if (savedEnd > 0) {
+        localStorage.removeItem('tawhid_hotspot_end');
+      }
+    })();
   </script>
+</body>
+</html>
 </body>
 </html>
