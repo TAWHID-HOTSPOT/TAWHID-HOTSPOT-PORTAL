@@ -82,7 +82,7 @@
   <main class="w-full max-w-4xl mx-auto px-4 py-4 flex-grow">
     <div id="unlockedCard" class="hidden mb-8 glass-card rounded-3xl p-6 sm:p-8 border-2 border-emerald-400/60">
       <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold mb-2">
-        পেমেন্ট ভেরিফাইড • ১ মাস পাস সচল
+        মার্চেন্ট পেমেন্ট যাচাইকৃত • ১ মাস পাস সচল
       </span>
       <h2 class="text-2xl font-extrabold text-white mb-1">আপনার Wi-Fi পাসওয়ার্ড প্রস্তুত</h2>
       <p id="verifiedMetaText" class="text-xs text-slate-400 mb-5 font-mono"></p>
@@ -110,13 +110,13 @@
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div class="space-y-3 max-w-xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold">
-            <i class="fa-solid fa-calendar-check"></i> একমাত্র প্যাকেজ • ৩০ দিন মেয়াদ
+            <i class="fa-solid fa-shield-check"></i> মার্চেন্ট গেটওয়ে যাচাই • ৩০ দিন মেয়াদ
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
             ১ মাস পাস <span class="text-brand-cyan">(৳৩০০)</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            bKash বা Nagad-এ পেমেন্ট করে সঠিক <strong class="text-white">TrxID</strong> দিলে সাথে সাথে ভেরিফাই হয়ে আপনার জন্য সংরক্ষিত <strong class="text-emerald-400">Wi-Fi পাসওয়ার্ড</strong> স্ক্রিনে ভেসে উঠবে।
+            মার্চেন্ট গেটওয়ে থেকে পেমেন্ট সম্পন্ন বা যাচাইকৃত <strong class="text-white">TrxID</strong> ছাড়া Wi-Fi পাসওয়ার্ড আনলক হবে না।
           </p>
         </div>
 
@@ -124,7 +124,7 @@
           <span class="text-xs text-slate-400 block">মাসিক প্যাকেজ মূল্য</span>
           <div class="text-4xl font-black text-white my-2">৳৩০০</div>
           <span class="text-xs text-slate-400 block mb-4">/ ৩০ দিন</span>
-          <button type="button" onclick="openPaymentModal()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink text-white font-extrabold text-sm shadow-lg transition active:scale-95">
+          <button type="button" onclick="openPaymentModal()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink text-white font-extrabold text-sm">
             এখনই কিনুন ও পাসওয়ার্ড নিন
           </button>
         </div>
@@ -146,26 +146,23 @@
         <span class="inline-block px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan text-xs font-bold mb-2">
           ১ মাস পাস - ৳৩০০
         </span>
-        <h3 class="text-xl font-bold text-white">পেমেন্ট ও অটো-ভেরিফাই</h3>
+        <h3 class="text-xl font-bold text-white">মার্চেন্ট পেমেন্ট ও যাচাই</h3>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 mb-5 p-1 bg-slate-900/90 rounded-2xl border border-white/5">
-        <button type="button" onclick="selectPayMethod('bkash')" id="tab-bkash" class="py-2 rounded-xl font-bold text-xs bg-brand-bkash text-white">bKash Personal</button>
-        <button type="button" onclick="selectPayMethod('nagad')" id="tab-nagad" class="py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300">Nagad Personal</button>
+      <div class="grid grid-cols-2 gap-2 mb-4 p-1 bg-slate-900/90 rounded-2xl border border-white/5">
+        <button type="button" onclick="selectPayMethod('bkash')" id="tab-bkash" class="py-2 rounded-xl font-bold text-xs bg-brand-bkash text-white">bKash</button>
+        <button type="button" onclick="selectPayMethod('nagad')" id="tab-nagad" class="py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300">Nagad</button>
       </div>
 
-      <div class="bg-slate-900/90 rounded-2xl p-4 border border-white/10 mb-5 text-xs space-y-2">
-        <div class="flex justify-between items-center bg-slate-950 p-2.5 rounded-xl border border-white/5">
-          <span id="merchantNumber" class="font-mono text-sm font-bold text-brand-cyan">01788964128</span>
-          <button type="button" onclick="copyText(document.getElementById('merchantNumber').innerText, 'নম্বর কপি হয়েছে')" class="px-2.5 py-1 bg-brand-cyan/20 text-brand-cyan rounded-lg font-bold text-[11px]">কপি</button>
-        </div>
-      </div>
+      <button type="button" onclick="startMerchantCheckout()" class="w-full py-2.5 px-4 mb-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold text-xs transition">
+        মার্চেন্ট পেমেন্ট গেটওয়ে খুলুন (৳৩০০)
+      </button>
 
       <form id="paymentForm" onsubmit="verifyAndGetPassword(event)" class="space-y-3.5">
         <input type="tel" id="userPhone" required placeholder="আপনার মোবাইল নম্বর (017XXXXXXXX)" pattern="01[3-9][0-9]{8}" class="w-full bg-slate-950/90 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white font-mono">
-        <input type="text" id="trxIdInput" required placeholder="Transaction ID (TrxID)" class="w-full bg-slate-950/90 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white uppercase font-mono">
+        <input type="text" id="trxIdInput" required placeholder="Transaction ID / Reference" class="w-full bg-slate-950/90 border border-white/10 rounded-xl py-2.5 px-3 text-sm text-white uppercase font-mono">
         <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-cyan via-brand-violet to-brand-pink text-white font-extrabold text-sm">
-          ভেরিফাই করুন ও Wi-Fi পাসওয়ার্ড নিন
+          মার্চেন্ট API দিয়ে ভেরিফাই করুন
         </button>
       </form>
     </div>
@@ -203,15 +200,31 @@
       selectedMethod = method;
       const b = document.getElementById('tab-bkash');
       const n = document.getElementById('tab-nagad');
-      const num = document.getElementById('merchantNumber');
       if (method === 'bkash') {
         b.className = 'py-2 rounded-xl font-bold text-xs bg-brand-bkash text-white';
         n.className = 'py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300';
-        num.innerText = '01788964128';
       } else {
         n.className = 'py-2 rounded-xl font-bold text-xs bg-brand-nagad text-slate-950';
         b.className = 'py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-300';
-        num.innerText = '01581521009';
+      }
+    }
+
+    async function startMerchantCheckout() {
+      const phone = document.getElementById('userPhone').value.trim();
+      try {
+        const res = await fetch('/api/create-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ method: selectedMethod, amount: 300, phone: phone || undefined })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.checkoutUrl) {
+          window.open(data.checkoutUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        showToast(data.message || 'মার্চেন্ট গেটওয়ে API কনফিগার করা প্রয়োজন।');
+      } catch (_) {
+        showToast('পেমেন্ট গেটওয়ে শুরু করা যায়নি।');
       }
     }
 
@@ -232,12 +245,12 @@
       const phone = document.getElementById('userPhone').value.trim();
       const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
 
-      if (!/^01[3-9]\d{8}$/.test(phone)) {
+      if (!/^01[3-9]\\d{8}$/.test(phone)) {
         showToast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');
         return;
       }
-      if (!/^[A-Z0-9]{6,20}$/.test(trxId)) {
-        showToast('সঠিক আলফানিউমেরিক Transaction ID (TrxID) লিখুন।');
+      if (!/^[A-Z0-9]{6,25}$/.test(trxId)) {
+        showToast('সঠিক Transaction ID / Reference লিখুন।');
         return;
       }
 
@@ -245,19 +258,19 @@
         const res = await fetch('/api/verify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ phone, trxId, method: selectedMethod })
+          body: JSON.stringify({ phone, trxId, method: selectedMethod, amount: 300 })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false) {
-          showToast(data.message || 'TrxID যাচাই করা যায়নি।');
+        if (!res.ok || data.ok === false || !data.wifiPassword) {
+          showToast(data.message || 'মার্চেন্ট গেটওয়ে থেকে পেমেন্ট যাচাই হয়নি।');
           return;
         }
         closePaymentModal();
         showUnlockedWifi(data.ssid, data.wifiPassword, phone, trxId);
-        showToast('ভেরিফাই সম্পন্ন! আপনার Wi-Fi পাসওয়ার্ড দেখানো হয়েছে।');
+        showToast('মার্চেন্ট পেমেন্ট নিশ্চিত হয়েছে! Wi-Fi পাসওয়ার্ড আনলক করা হয়েছে।');
         document.getElementById('paymentForm').reset();
       } catch (_) {
-        showToast('সার্ভারে সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+        showToast('সার্ভারে ভেরিফিকেশন সম্পন্ন করা যায়নি।');
       }
     }
 
