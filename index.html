@@ -188,7 +188,7 @@
             <div id="countdownTimer" class="text-4xl sm:text-5xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-white">
               00:29:59
             </div>
-            <p class="text-xs text-emerald-400 mt-2 flex items-center justify-center md:justify-start gap-1">
+            <p id="activeSessionInfo" class="text-xs text-emerald-400 mt-2 flex items-center justify-center md:justify-start gap-1">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> হাই-স্পিড লাইন সচল
             </p>
           </div>
@@ -498,13 +498,13 @@
     </div>
 
     <div class="px-3 py-2 bg-slate-900/50 border-t border-white/5 flex gap-1.5 overflow-x-auto text-[10px]">
-      <button onclick="sendQuickQuery('নেট না চললে কী করবো?')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
+      <button type="button" onclick="sendQuickQuery('নেট না চললে কী করবো?')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
         📶 নেট না চললে কী করবো?
       </button>
-      <button onclick="sendQuickQuery('পেমেন্ট কীভাবে করবো?')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
+      <button type="button" onclick="sendQuickQuery('পেমেন্ট কীভাবে করবো?')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
         💳 পেমেন্ট কীভাবে করবো?
       </button>
-      <button onclick="sendQuickQuery('কাস্টমার কেয়ার যোগাযোগ')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
+      <button type="button" onclick="sendQuickQuery('কাস্টমার কেয়ার যোগাযোগ')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 hover:bg-brand-cyan hover:text-slate-950 transition whitespace-nowrap">
         🎧 কাস্টমার কেয়ার
       </button>
     </div>
@@ -522,7 +522,7 @@
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
 
   <!-- ================= JAVASCRIPT CORE LOGIC ================= -->
- <script>
+  <script>
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -622,10 +622,12 @@
       showToast('নম্বর কপি হয়েছে: ' + num);
     }
 
-    function startSessionUntil(endTimestamp) {
+    function startSessionUntil(endTimestamp, labelText = 'হাই-স্পিড লাইন সচল') {
       clearInterval(timerInterval);
       localStorage.setItem('tawhid_hotspot_end', String(endTimestamp));
+      localStorage.setItem('tawhid_hotspot_label', labelText);
       document.getElementById('activeDashboard').classList.remove('hidden');
+      document.getElementById('activeSessionInfo').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ${labelText}`;
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium';
       document.getElementById('statusText').innerText = 'ইন্টারনেট সচল';
 
@@ -652,7 +654,7 @@
         return;
       }
       localStorage.setItem('tawhid_trial_used', '1');
-      startSessionUntil(Date.now() + 1800 * 1000);
+      startSessionUntil(Date.now() + 1800 * 1000, '৩০ মিনিট ফ্রি ট্রায়াল সচল');
       showToast('৩০ মিনিট ফ্রি ট্রায়াল চালু হয়েছে!');
     }
 
@@ -671,7 +673,7 @@
       }
 
       closePaymentModal();
-      startSessionUntil(Date.now() + currentPkg.seconds * 1000);
+      startSessionUntil(Date.now() + currentPkg.seconds * 1000, `${currentPkg.name} • TrxID: ${trx}`);
       showToast(`TrxID (${trx}) গ্রহণ করা হয়েছে! সেশন শুরু হয়েছে।`);
       document.getElementById('paymentForm').reset();
     }
@@ -679,6 +681,7 @@
     function disconnectWifi() {
       clearInterval(timerInterval);
       localStorage.removeItem('tawhid_hotspot_end');
+      localStorage.removeItem('tawhid_hotspot_label');
       document.getElementById('activeDashboard').classList.add('hidden');
       document.getElementById('networkStatusBadge').className = 'flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium animate-pulse';
       document.getElementById('statusText').innerText = 'ইন্টারনেট লকড';
@@ -732,14 +735,14 @@
 
     (function restoreSession() {
       const savedEnd = Number(localStorage.getItem('tawhid_hotspot_end') || 0);
+      const savedLabel = localStorage.getItem('tawhid_hotspot_label') || 'হাই-স্পিড লাইন সচল';
       if (savedEnd > Date.now()) {
-        startSessionUntil(savedEnd);
+        startSessionUntil(savedEnd, savedLabel);
       } else if (savedEnd > 0) {
         localStorage.removeItem('tawhid_hotspot_end');
+        localStorage.removeItem('tawhid_hotspot_label');
       }
     })();
   </script>
-</body>
-</html>
 </body>
 </html>
