@@ -1,171 +1,102 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAWHID (HOTSPOT) - Ultra Modern Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #080711;
-            --card-bg: rgba(255, 255, 255, 0.04);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --primary-pink: #ff2a85;
-            --primary-cyan: #00f0ff;
-            --primary-violet: #8a2be2;
-            --text-color: #f1f5f9;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAWHID (HOTSPOT)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #1e1b4b, #080711 65%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    h1 { font-size: 24px; text-align: center; color: #38bdf8; margin-bottom: 6px; }
+    .sub { text-align: center; font-size: 14px; color: #cbd5e1; margin-bottom: 20px; }
+    .plan {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; margin-bottom: 10px; cursor: pointer;
+    }
+    .plan.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: #ec4899; color: #fff; font-size: 16px; font-weight: 600;
+      cursor: pointer; margin-top: 8px;
+    }
+    .box {
+      display: none; margin-top: 16px; padding: 14px;
+      border-radius: 12px; background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    input {
+      width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #fff;
+    }
+    p.info { font-size: 13px; color: #e2e8f0; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>TAWHID (HOTSPOT)</h1>
+    <p class="sub">দ্রুত ও নিরাপদ ওয়াইফাই পোর্টাল</p>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Hind Siliguri', sans-serif;
-        }
+    <div class="plan active" onclick="pick(this, '৩০ মিনিট (ফ্রি)')">
+      <div><strong>ট্রায়াল প্যাক</strong><br><small>৩০ মিনিট • ২০০ MB</small></div>
+      <strong>ফ্রি</strong>
+    </div>
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            overflow-x: hidden;
-            padding: 20px;
-        }
+    <div class="plan" onclick="pick(this, '১ ঘণ্টা (৳১০)')">
+      <div><strong>পাইলট ১ ঘণ্টা</strong><br><small>স্ট্যান্ডার্ড স্পিড</small></div>
+      <strong>৳১০</strong>
+    </div>
 
-        canvas#particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+    <div class="plan" onclick="pick(this, '১ দিন (৳৩০)')">
+      <div><strong>পাইলট ১ দিন</strong><br><small>২৪ ঘণ্টা প্যাক</small></div>
+      <strong>৳৩০</strong>
+    </div>
 
-        .ambient-glow {
-            position: fixed;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            filter: blur(120px);
-            z-index: 2;
-            opacity: 0.35;
-            animation: float 10s infinite alternate ease-in-out;
-        }
+    <button class="btn" onclick="showPay()">ইন্টারনেট চালু করুন</button>
 
-        .glow-1 { top: -100px; left: -100px; background: var(--primary-pink); }
-        .glow-2 { bottom: -100px; right: -100px; background: var(--primary-cyan); }
+    <div class="box" id="payBox">
+      <p class="info" id="selectedLabel">নির্বাচিত প্যাকেজ: ৩০ মিনিট (ফ্রি)</p>
+      <p class="info">bKash Personal: <strong>01788964128</strong></p>
+      <p class="info">Nagad Personal: <strong>01581521009</strong></p>
+      <input type="text" id="trx" placeholder="Transaction ID (TrxID) লিখুন" />
+      <button class="btn" onclick="submitTrx()">ভেরিফাই রিকোয়েস্ট পাঠান</button>
+      <p class="info" id="msg" style="margin-top:8px; color:#4ade80;"></p>
+    </div>
+  </div>
 
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(60px, 60px) scale(1.2); }
-        }
-
-        .container {
-            width: 100%;
-            max-width: 460px;
-            z-index: 10;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 28px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-            position: relative;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .header h1 {
-            font-size: 26px;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 1px;
-        }
-
-        .header p {
-            font-size: 14px;
-            color: #94a3b8;
-            margin-top: 4px;
-        }
-
-        .plans-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .plan-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .plan-card:hover, .plan-card.active {
-            border-color: var(--primary-cyan);
-            background: rgba(0, 240, 255, 0.05);
-            transform: translateY(-2px);
-        }
-
-        .plan-info h3 { font-size: 16px; color: #fff; }
-        .plan-info p { font-size: 12px; color: #94a3b8; }
-        .plan-price { font-size: 18px; font-weight: 700; color: var(--primary-pink); }
-
-        .btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--primary-pink), var(--primary-violet));
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.3s ease;
-        }
-
-        .btn:hover { opacity: 0.9; }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8);
-            z-index: 100;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: #121026;
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 24px;
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-        }
-
-        .payment-number {
-            background: rgba(255,255,255,0.05);
-            padding: 10px;
-            border-radius: 10px;
-            margin: 12px 0;
-            font-weight: 600;
-            color: var(--primary-cyan);
+  <script>
+    let chosen = '৩০ মিনিট (ফ্রি)';
+    function pick(el, name) {
+      document.querySelectorAll('.plan').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      chosen = name;
+      document.getElementById('selectedLabel').innerText = 'নির্বাচিত প্যাকেজ: ' + chosen;
+    }
+    function showPay() {
+      document.getElementById('payBox').style.display = 'block';
+    }
+    function submitTrx() {
+      const id = document.getElementById('trx').value.trim();
+      document.getElementById('msg').innerText = id
+        ? 'TrxID (' + id + ') গ্রহণ করা হয়েছে। যাচাই সম্পন্ন হলে অ্যাক্সেস দেওয়া হবে।'
+        : 'দয়া করে একটি TrxID লিখুন।';
+    }
+  </script>
+</body>
+</html>
